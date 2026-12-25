@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1511" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="صدقة علي ناصف" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>صدقة جارية | جدو علي ناصف</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0c1410;
+      --card: #15231c;
+      --card-light: #1d3027;
+      --gold: #d4af37;
+      --gold-soft: #ebd073;
+      --green: #2ecc71;
+      --green-soft: #6ee7a0;
+      --green-bg: rgba(46, 204, 113, 0.14);
+      --text: #f3f6f4;
+      --muted: #b2c5bb;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.78;
+      padding: 16px 12px 40px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 55%),
+        url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M48 6 L90 48 L48 90 L6 48 Z'/%3E%3Cpath d='M48 20 L76 48 L48 76 L20 48 Z'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    header.site-header {
+      text-align: center;
+      padding: 24px 18px;
+      background: linear-gradient(155deg, rgba(23, 38, 30, 0.96), rgba(12, 20, 16, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 3px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .site-header h1 { font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--gold); margin-bottom: 4px; }
+    .site-header p { color: var(--muted); font-size: 0.95rem; }
+
+    .header-actions {
+      display: flex; justify-content: center; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-top: 14px;
+    }
+
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.82rem;
+      background: rgba(12, 20, 16, 0.78); border: 1px solid var(--border); color: var(--muted);
+    }
+
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #e67e22; }
+    .live-dot.online { background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    .moshaf-icon-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 18px; border-radius: 999px; border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(212,175,55,0.24), rgba(29,48,39,0.96));
+      color: var(--gold-soft); font-family: 'Cairo', sans-serif; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    }
+
+    .btn-config {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-light); color: var(--text); font-family: 'Cairo', sans-serif; font-size: 0.82rem; cursor: pointer;
+    }
+
+    nav.tabs-nav {
+      display: flex; gap: 6px; overflow-x: auto; padding: 6px;
+      background: rgba(12, 20, 16, 0.86); border: 1px solid var(--border);
+      border-radius: 16px; margin-bottom: 14px; scrollbar-width: none;
+    }
+    nav.tabs-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1 0 auto; padding: 9px 14px; border-radius: 12px; border: none;
+      background: transparent; color: var(--muted); font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212,175,55,0.25), var(--card-light));
+      color: var(--gold-soft); border: 1px solid var(--border);
+    }
+
+    section.card {
+      display: none;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    section.card.active { display: block; }
+    section.card h2 { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--gold-soft); margin-bottom: 12px; text-align: center; }
+
+    .goals-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px; margin-bottom: 12px;
+    }
+    @media (max-width: 600px) { .goals-strip { grid-template-columns: 1fr; } }
+
+    .goal-box {
+      background: rgba(12, 20, 16, 0.62); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 12px; text-align: center;
+    }
+    .goal-label { font-size: 0.78rem; color: var(--muted); }
+    .goal-val { font-size: 1.08rem; font-weight: 700; color: var(--gold-soft); }
+
+    .surah-select, .zekr-select, .page-input, .dua-input, .search-input {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-light); color: var(--text); font-family: 'Cairo', sans-serif; font-size: 0.96rem; outline: none;
+    }
+
+    .search-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 9px; }
+    .search-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .search-chips::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      flex: 0 0 auto; padding: 6px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-light); color: var(--muted);
+      font-family: 'Cairo', sans-serif; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+    }
+    .chip-btn.active { background: rgba(212, 175, 55, 0.24); color: var(--gold-soft); border-color: var(--gold); font-weight: 700; }
+
+    .search-summary {
+      background: rgba(12, 20, 16, 0.68); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 9px 13px; margin-bottom: 12px;
+      font-size: 0.9rem; color: var(--gold-soft); display: none;
+    }
+    .search-summary.visible { display: block; }
+
+    .khatma-progress { background: var(--card-light); border-radius: 12px; padding: 11px 14px; margin-bottom: 12px; text-align: center; }
+    .progress-bar-bg { width: 100%; height: 11px; background: #0b120e; border-radius: 999px; overflow: hidden; margin-top: 7px; border: 1px solid var(--border); }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--green)); transition: width 0.3s ease; }
+
+    .juz-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px; max-height: 68vh; overflow-y: auto; padding-left: 2px;
+    }
+    @media (min-width: 700px) { .juz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: none; } }
+
+    article.juz-card {
+      background: var(--card-light); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px 12px; text-align: center; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; gap: 7px; min-height: 158px;
+    }
+    article.juz-card.taken { border-color: var(--gold); background: rgba(212, 175, 55, 0.12); }
+    article.juz-card.done { border-color: var(--green); background: var(--green-bg); }
+    .juz-title { font-weight: 700; font-size: 1.12rem; color: var(--gold-soft); }
+    article.juz-card.done .juz-title { color: var(--green-soft); }
+    .juz-assignee { font-size: 0.86rem; color: var(--text); font-weight: 600; line-height: 1.35; }
+    .juz-status { font-size: 0.8rem; color: var(--muted); padding: 2px 11px; border-radius: 999px; background: rgba(12, 20, 16, 0.45); }
+    article.juz-card.taken .juz-status { color: #0c1410; background: var(--gold-soft); font-weight: 700; }
+    article.juz-card.done .juz-status { color: #0c1410; background: var(--green-soft); font-weight: 700; }
+
+    .juz-actions { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; width: 100%; margin-top: 2px; }
+    .btn-sm { padding: 7px 13px; border-radius: 10px; border: none; font-family: 'Cairo', sans-serif; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .btn-read { background: #2b6cb0; color: #fff; }
+    .btn-take { background: var(--gold); color: #0c1410; }
+    .btn-done { background: var(--green); color: #0c1410; }
+    .btn-clear { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: var(--muted); font-size: 0.78rem; padding: 4px 10px; }
+    .reset-khatma-btn { display: block; margin: 16px auto 0; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 10px; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 0.88rem; }
+
+    .dua-list, .adhkar-list { display: grid; gap: 10px; max-height: 62vh; overflow-y: auto; padding-left: 2px; }
+    article.dua-item, article.zekr-card {
+      background: var(--card-light); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px 16px;
+    }
+    article.dua-item.read, article.zekr-card.done { border-color: var(--green); background: var(--green-bg); }
+    .dua-text, .zekr-text { font-family: 'Amiri', serif; font-size: 1.42rem; color: #f7faf8; margin-bottom: 10px; line-height: 2; }
+    .dua-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .dua-add-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px; }
+    @media (max-width: 640px) { .dua-add-row { grid-template-columns: 1fr; } }
+
+    .zekr-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .zekr-meta { font-size: 0.82rem; color: var(--gold-soft); background: rgba(12,20,16,0.55); padding: 2px 10px; border-radius: 999px; }
+    .zekr-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+
+    .stories-filter-row {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .stories-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px;
+    }
+    article.story-tile {
+      background: var(--card-light); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    article.story-tile:hover { transform: translateY(-2px); border-color: var(--gold); }
+    article.story-tile.read { border-color: var(--green); background: var(--green-bg); }
+    .story-icon-wrap {
+      width: 62px; height: 62px; border-radius: 18px;
+      display: grid; place-items: center; font-size: 2rem;
+      background: rgba(12, 20, 16, 0.72); border: 1px solid var(--border); margin: 0 auto 4px;
+    }
+    .story-tile-title { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold-soft); text-align: center; }
+    .story-tile-meta { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .story-tag { font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; background: rgba(12, 20, 16, 0.58); color: var(--muted); }
+    .story-excerpt { font-size: 0.9rem; color: var(--text); text-align: center; line-height: 1.75; }
+    .story-tile-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+
+    .story-full-text {
+      font-family: 'Amiri', serif; font-size: 1.48rem; line-height: 2.35;
+      color: #f7faf8; background: rgba(12, 20, 16, 0.72); padding: 24px;
+      border-radius: 16px; border: 1px solid rgba(212, 175, 55, 0.18);
+      max-height: 68vh; overflow-y: auto; white-space: pre-line;
+    }
+
+    .audio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 640px) { .audio-grid { grid-template-columns: 1fr; } }
+    audio { width: 100%; margin-top: 6px; border-radius: 30px; }
+
+    .tasbih-box { text-align: center; }
+    .counter-btn {
+      width: 152px; height: 152px; border-radius: 50%; border: 3px solid var(--gold);
+      background: radial-gradient(circle at top, #274235, #121f19); color: var(--gold-soft);
+      font-size: 2.5rem; font-weight: 700; font-family: 'Cairo', sans-serif; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 12px auto 14px; box-shadow: 0 0 26px rgba(212, 175, 55, 0.18);
+    }
+    .counter-btn span { font-size: 0.84rem; color: var(--muted); font-weight: 400; }
+    .tasbih-stats { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .pill { background: var(--card-light); padding: 6px 14px; border-radius: 10px; font-size: 0.92rem; color: var(--muted); }
+    .pill strong { color: var(--gold-soft); }
+
+    .tree-root { text-align: center; margin-bottom: 14px; }
+    .tree-node-root { display: inline-block; background: linear-gradient(135deg, #b89128, #d4af37); color: #0c1410; font-weight: 700; font-size: 1.2rem; padding: 9px 24px; border-radius: 999px; }
+    .tree-controls { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tree-btn { background: var(--card-light); color: var(--gold-soft); border: 1px solid var(--border); padding: 6px 13px; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 0.86rem; cursor: pointer; }
+    .tree-branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .branch-details { background: var(--card-light); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .branch-summary { list-style: none; cursor: pointer; padding: 11px 14px; font-weight: 700; color: var(--gold-soft); display: flex; justify-content: space-between; align-items: center; border-right: 4px solid var(--gold); }
+    .branch-summary::-webkit-details-marker { display: none; }
+    .branch-count { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+    .kids-list { list-style: none; padding: 8px 16px 13px 14px; border-top: 1px dashed rgba(212, 175, 55, 0.2); display: grid; gap: 5px; }
+    .kids-list li { font-size: 0.92rem; color: var(--text); padding-right: 12px; position: relative; }
+    .kids-list li::before { content: "•"; color: var(--gold); position: absolute; right: 0; }
+    .no-kids { color: var(--muted); font-size: 0.86rem; padding: 8px 14px 12px; border-top: 1px dashed rgba(212, 175, 55, 0.2); }
+
+    .reader-modal { display: none; position: fixed; inset: 0; background: rgba(5, 10, 8, 0.9); z-index: 999; padding: 16px; overflow-y: auto; }
+    .reader-modal.open { display: block; }
+    .reader-box { max-width: 860px; margin: 18px auto; background: #13201a; border: 1px solid var(--gold); border-radius: 22px; padding: 22px; }
+    .reader-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    .reader-title { font-family: 'Amiri', serif; font-size: 1.75rem; color: var(--gold); }
+    .reader-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .moshaf-controls { display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .moshaf-controls { grid-template-columns: 1fr; } }
+    .moshaf-box {
+      font-family: 'Amiri', serif; font-size: 1.85rem; line-height: 2.55; text-align: justify;
+      color: #f7faf8; background: rgba(12, 20, 16, 0.72); padding: 20px; border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.16); max-height: 60vh; overflow-y: auto;
+    }
+    .moshaf-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .surah-banner { display: block; text-align: center; font-size: 1.45rem; color: var(--gold-soft); background: rgba(212, 175, 55, 0.1); border: 1px solid var(--border); border-radius: 12px; padding: 6px 12px; margin: 14px 0 10px; }
+    .ayah-num { color: var(--gold); font-size: 1.25rem; margin: 0 4px; }
+    .btn-nav { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-light); color: var(--text); font-family: 'Cairo', sans-serif; cursor: pointer; }
+    .btn-close { padding: 8px 14px; border-radius: 10px; border: none; background: #c0392b; color: #fff; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; }
+    .reader-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    footer.site-footer { text-align: center; color: var(--muted); font-size: 0.92rem; margin-top: 18px; }
+    footer.site-footer strong { color: var(--gold-soft); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="badge">✦ صدقة جارية ✦</div>
+      <h1>جدو علي ناصف رحمه الله</h1>
+      <p>ختمة 30 جزءاً موزعة على العيلة، أدعية، أذكار شاملة، قصص الأنبياء والغزوات، تلاوات، مسبحة، وشجرة العائلة</p>
+      <div class="header-actions">
+        <button class="moshaf-icon-btn" type="button" onclick="openMoshafModal()">
+          <span>📖</span>
+          <span>المصحف الشريف</span>
+        </button>
+        <div class="live-pill">
+          <span id="liveDot" class="live-dot"></span>
+          <span id="liveStatusText">وضع محلي</span>
+        </div>
+        <button class="btn-config" type="button" onclick="configureDatabase()">ربط قاعدة مباشرة</button>
+      </div>
+    </header>
+
+    <nav class="tabs-nav" aria-label="أقسام الموقع">
+      <button class="tab-btn active" type="button" data-tab="khatmaSection" onclick="switchTab('khatmaSection')">الختمة</button>
+      <button class="tab-btn" type="button" data-tab="adhkarSection" onclick="switchTab('adhkarSection')">الأذكار</button>
+      <button class="tab-btn" type="button" data-tab="duasSection" onclick="switchTab('duasSection')">أدعية للميت</button>
+      <button class="tab-btn" type="button" data-tab="storiesSection" onclick="switchTab('storiesSection')">قصص الأنبياء والغزوات</button>
+      <button class="tab-btn" type="button" data-tab="audioSection" onclick="switchTab('audioSection')">التلاوات</button>
+      <button class="tab-btn" type="button" data-tab="tasbihSection" onclick="switchTab('tasbihSection')">المسبحة</button>
+      <button class="tab-btn" type="button" data-tab="familyTreeSection" onclick="switchTab('familyTreeSection')">شجرة العائلة</button>
+    </nav>
+
+    <main>
+      <section class="card active" id="khatmaSection" aria-labelledby="khatmaHeading">
+        <h2 id="khatmaHeading">ختمة القرآن الكريم (30 جزءاً)</h2>
+
+        <aside class="goals-strip" aria-label="أهداف الختمة">
+          <div class="goal-box">
+            <div class="goal-label">الهدف الكلي</div>
+            <div class="goal-val">30 جزء</div>
+          </div>
+          <div class="goal-box">
+            <div class="goal-label">المتبقي للختمة</div>
+            <div class="goal-val" id="remainingJuzGoal">30 جزء</div>
+          </div>
+          <div class="goal-box">
+            <div class="goal-label">أدعية مقروءة</div>
+            <div class="goal-val" id="duasReadGoal">0 / 24</div>
+          </div>
+        </aside>
+
+        <div class="khatma-progress">
+          <div>تمت قراءة <strong id="doneCount" style="color:var(--green-soft);">0</strong> من <strong>30</strong> جزء</div>
+          <div class="progress-bar-bg"><div id="progressBar" class="progress-bar-fill"></div></div>
+        </div>
+
+        <div class="search-row">
+          <input id="khatmaSearchInput" class="search-input" type="search" placeholder="ابحث باسمك عشان تشوف الأجزاء اللي عليك..." oninput="renderKhatma()" />
+          <button class="tree-btn" type="button" onclick="clearSearch()">الكل</button>
+        </div>
+        <div id="searchChips" class="search-chips"></div>
+        <div id="searchSummary" class="search-summary" role="status"></div>
+
+        <div id="juzGrid" class="juz-grid"></div>
+        <button class="reset-khatma-btn" type="button" onclick="resetKhatma()">تصفير حالة القراءة وبدء ختمة جديدة</button>
+      </section>
+
+      <section class="card" id="adhkarSection" aria-labelledby="adhkarHeading">
+        <h2 id="adhkarHeading">الأذكار اليومية (الصباح • المساء • الصلاة • النوم)</h2>
+        <div class="stories-filter-row" id="adhkarFilterRow">
+          <button class="chip-btn active" type="button" onclick="filterAdhkar('الكل', this)">الكل</button>
+          <button class="chip-btn" type="button" onclick="filterAdhkar('الصباح', this)">أذكار الصباح</button>
+          <button class="chip-btn" type="button" onclick="filterAdhkar('المساء', this)">أذكار المساء</button>
+          <button class="chip-btn" type="button" onclick="filterAdhkar('الصلاة', this)">أذكار الصلاة</button>
+          <button class="chip-btn" type="button" onclick="filterAdhkar('النوم', this)">أذكار النوم</button>
+        </div>
+        <div id="adhkarList" class="adhkar-list"></div>
+      </section>
+
+      <section class="card" id="duasSection" aria-labelledby="duasHeading">
+        <h2 id="duasHeading">أدعية للميت</h2>
+        <div class="khatma-progress">
+          <div>أدعية قرأتها: <strong id="duasReadCount" style="color:var(--green-soft);">0</strong> من <strong id="duasTotalCount">24</strong></div>
+        </div>
+        <div id="duaList" class="dua-list"></div>
+        <form class="dua-add-row" onsubmit="event.preventDefault(); addCustomDua();">
+          <input id="newDuaInput" class="dua-input" type="text" placeholder="اكتب دعاءً لجدو علي ناصف لإضافته للقائمة..." />
+          <button class="btn-sm btn-take" style="padding:11px 18px;font-size:0.94rem;" type="submit">أضف دعاء</button>
+        </form>
+      </section>
+
+      <section class="card" id="storiesSection" aria-labelledby="storiesHeading">
+        <h2 id="storiesHeading">مكتبة قصص الأنبياء والغزوات (بتفاصيلها)</h2>
+        <div class="stories-filter-row">
+          <button class="chip-btn active" type="button" onclick="filterStories('all', this)">الكل</button>
+          <button class="chip-btn" type="button" onclick="filterStories('أنبياء', this)">قصص الأنبياء</button>
+          <button class="chip-btn" type="button" onclick="filterStories('غزوات', this)">الغزوات</button>
+        </div>
+        <div id="storiesGrid" class="stories-grid"></div>
+      </section>
+
+      <section class="card" id="audioSection" aria-labelledby="audioHeading">
+        <h2 id="audioHeading">تلاوات قرآنية (114 سورة)</h2>
+        <div class="audio-grid">
+          <select id="reciterSelect" class="surah-select" onchange="changeSurah()">
+            <option value="afs">مشاري العفاسي</option>
+            <option value="minsh">محمد صديق المنشاوي</option>
+            <option value="husr">محمود خليل الحصري</option>
+            <option value="sds">عبد الرحمن السديس</option>
+            <option value="maher">ماهر المعيقلي</option>
+            <option value="yasser">ياسر الدوسري</option>
+          </select>
+          <select id="surahSelect" class="surah-select" onchange="changeSurah()"></select>
+        </div>
+        <audio id="quranPlayer" controls preload="none">
+          <source id="quranSource" src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg" />
+        </audio>
+      </section>
+
+      <section class="card tasbih-box" id="tasbihSection" aria-labelledby="tasbihHeading">
+        <h2 id="tasbihHeading">المسبحة الإلكترونية</h2>
+        <select id="zekrSelect" class="zekr-select" style="margin-bottom:12px;" onchange="updateTasbihUI()">
+          <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+          <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+          <option value="اللهم اغفر له وارحمه">اللهم اغفر له وارحمه</option>
+          <option value="الحمد لله">الحمد لله</option>
+          <option value="الله أكبر">الله أكبر</option>
+          <option value="لا إله إلا الله">لا إله إلا الله</option>
+          <option value="اللهم صلِّ وسلم على نبينا محمد">اللهم صلِّ وسلم على نبينا محمد</option>
+        </select>
+        <button class="counter-btn" type="button" onclick="increment()">
+          <div id="countDisplay">0</div>
+          <span>اضغط للتسبيح</span>
+        </button>
+        <div class="tasbih-stats">
+          <div class="pill">إجمالي تسبيحاتك: <strong id="totalDisplay">0</strong></div>
+          <button class="tree-btn" type="button" onclick="resetCurrentZekr()">تصفير الذكر الحالي</button>
+          <button class="tree-btn" type="button" onclick="resetAllTasbih()">تصفير الكل</button>
+        </div>
+      </section>
+
+      <section class="card" id="familyTreeSection" aria-labelledby="treeHeading">
+        <h2 id="treeHeading">شجرة عائلة علي ناصف</h2>
+        <div class="tree-root"><div class="tree-node-root">علي ناصف</div></div>
+        <div class="tree-controls">
+          <button class="tree-btn" type="button" onclick="toggleAllBranches(true)">فتح كل الفروع</button>
+          <button class="tree-btn" type="button" onclick="toggleAllBranches(false)">إغلاق الفروع</button>
+        </div>
+        <div id="familyTreeContainer" class="tree-branches"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">لا تنسوه من صالح دعائكم • <strong>جزاكم الله خيراً</strong></footer>
+  </div>
+
+  <div id="storyModal" class="reader-modal" role="dialog" aria-modal="true" aria-label="قراءة القصة كاملة">
+    <div class="reader-box">
+      <div class="reader-header">
+        <div>
+          <div id="storyModalTitle" class="reader-title">عنوان القصة</div>
+          <div id="storyModalSub" style="font-size:0.88rem;color:var(--muted);"></div>
+        </div>
+        <div class="reader-controls">
+          <button class="btn-nav" type="button" onclick="stepStoryModal(-1)">← السابقة</button>
+          <button class="btn-nav" type="button" onclick="stepStoryModal(1)">التالية →</button>
+          <button class="btn-close" type="button" onclick="closeStoryModal()">إغلاق ✕</button>
+        </div>
+      </div>
+      <div id="storyModalBody" class="story-full-text"></div>
+      <div class="reader-footer">
+        <button id="storyModalDoneBtn" class="btn-sm btn-done" style="padding:10px 18px;font-size:0.95rem;" type="button" onclick="toggleStoryRead(activeStoryId)">تمت القراءة ✅</button>
+        <button class="btn-nav" type="button" onclick="closeStoryModal()">العودة للمكتبة</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="moshafModal" class="reader-modal" role="dialog" aria-modal="true" aria-label="المصحف الشريف">
+    <div class="reader-box">
+      <div class="reader-header">
+        <div class="reader-title">📖 المصحف الشريف</div>
+        <button class="btn-close" type="button" onclick="closeMoshafModal()">إغلاق ✕</button>
+      </div>
+      <div class="moshaf-controls">
+        <select id="moshafSurahSelect" class="surah-select" onchange="loadSurah(Number(this.value))"></select>
+        <input id="moshafPageInput" type="number" min="1" max="604" class="page-input" placeholder="صفحة (1 - 604)" />
+        <button class="btn-sm btn-take" style="padding:10px 14px;" type="button" onclick="loadPage(Number(document.getElementById('moshafPageInput').value))">اذهب</button>
+      </div>
+      <div id="moshafBox" class="moshaf-box">اختر سورة أو صفحة للبدء...</div>
+      <div class="moshaf-footer">
+        <button class="btn-nav" type="button" onclick="changeSurahStep(-1)">← السورة السابقة</button>
+        <button class="btn-nav" type="button" onclick="changeSurahStep(1)">السورة التالية →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="readerModal" class="reader-modal" role="dialog" aria-modal="true" aria-label="قراءة الجزء">
+    <div class="reader-box">
+      <div class="reader-header">
+        <div id="readerTitle" class="reader-title">الجزء 1</div>
+        <div class="reader-controls">
+          <button class="btn-nav" type="button" onclick="openJuzReader(activeJuz - 1)">← السابق</button>
+          <button class="btn-nav" type="button" onclick="openJuzReader(activeJuz + 1)">التالي →</button>
+          <button class="btn-close" type="button" onclick="closeReader()">إغلاق ✕</button>
+        </div>
+      </div>
+      <div id="quranText" class="moshaf-box">جاري تحميل آيات الجزء...</div>
+      <div class="reader-footer">
+        <button class="btn-sm btn-take" style="padding:10px 16px;font-size:0.95rem;" type="button" onclick="takeJuz(activeJuz)">احجز هذا الجزء</button>
+        <button class="btn-sm btn-done" style="padding:10px 16px;font-size:0.95rem;" type="button" onclick="finishJuz(activeJuz); closeReader();">تمت قراءة الجزء ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(sectionId) {
+      document.querySelectorAll('section.card').forEach((c) => c.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      const target = document.getElementById(sectionId);
+      if (target) target.classList.add('active');
+      const btn = document.querySelector(`.tab-btn[data-tab="${sectionId}"]`);
+      if (btn) btn.classList.add('active');
+    }
+
+    const DEFAULT_DB_URL = "";
+    const STORAGE_KEYS = {
+      dbUrl: 'sadaqa_ali_db_url_v1',
+      counts: 'sadaqa_ali_counts_v10',
+      total: 'sadaqa_ali_total_v10',
+      khatma: 'sadaqa_ali_khatma_v10',
+      customDuas: 'sadaqa_ali_duas_v3',
+      readDuas: 'sadaqa_ali_read_duas_v3',
+      readStories: 'sadaqa_ali_stories_read_v1',
+      adhkarProgress: 'sadaqa_ali_adhkar_v1'
+    };
+
+    const JUZ_ASSIGNEES = {
+      1: "إيمان علي ناصف", 2: "إيمان علي ناصف", 3: "إيمان علي ناصف",
+      4: "شيماء علي ناصف", 5: "شيماء علي ناصف", 6: "شيماء علي ناصف",
+      7: "غادة علي ناصف", 8: "غادة علي ناصف", 9: "غادة علي ناصف",
+      10: "إسراء علي ناصف", 11: "إسراء علي ناصف", 12: "إسراء علي ناصف",
+      13: "أحمد علي ناصف", 14: "أحمد علي ناصف", 15: "أحمد علي ناصف",
+      16: "عمر أحمد ناصف", 17: "عمر أحمد ناصف", 18: "تقي أحمد ناصف",
+      19: "خالد أحمد ناصف", 20: "هاجر عبده خاطر", 21: "هاجر عبده خاطر",
+      22: "سعيد عبده خاطر", 23: "علي عبده خاطر", 24: "جودي عبده خاطر",
+      25: "فارس رشدي جادالله", 26: "فارس رشدي جادالله", 27: "جنى رشدي جادالله",
+      28: "أدهم رشدي جادالله", 29: "زياد محمد عنبص", 30: "رغد محمد عنبص"
+    };
+
+    const ADHKAR_DATA = [
+      { id: "m1", cat: "الصباح", target: 1, text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", note: "مرة واحدة" },
+      { id: "m2", cat: "الصباح", target: 3, text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", note: "3 مرات" },
+      { id: "m3", cat: "الصباح", target: 3, text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ.", note: "3 مرات" },
+      { id: "m4", cat: "الصباح", target: 7, text: "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", note: "7 مرات" },
+      { id: "m5", cat: "الصباح", target: 100, text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", note: "100 مرة" },
+      { id: "e1", cat: "المساء", target: 1, text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.", note: "مرة واحدة" },
+      { id: "e2", cat: "المساء", target: 3, text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", note: "3 مرات" },
+      { id: "e3", cat: "المساء", target: 3, text: "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", note: "3 مرات" },
+      { id: "e4", cat: "المساء", target: 1, text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ.", note: "مرة واحدة" },
+      { id: "p1", cat: "الصلاة", target: 1, text: "أَسْتَغْفِرُ اللَّهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ.", note: "عقب كل صلاة" },
+      { id: "p2", cat: "الصلاة", target: 1, text: "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ.", note: "عقب كل صلاة" },
+      { id: "p3", cat: "الصلاة", target: 33, text: "سُبْحَانَ اللَّهِ • الْحَمْدُ لِلَّهِ • اللَّهُ أَكْبَرُ.", note: "33 من كل ذكر" },
+      { id: "p4", cat: "الصلاة", target: 1, text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.", note: "مرة واحدة" },
+      { id: "s1", cat: "النوم", target: 1, text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.", note: "عند النوم" },
+      { id: "s2", cat: "النوم", target: 1, text: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.", note: "3 مرات" },
+      { id: "s3", cat: "النوم", target: 3, text: "قُلْ هُوَ اللَّهُ أَحَدٌ • قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ.", note: "يجمع كفيه وينفث فيهما" }
+    ];
+
+    const DEFAULT_DUAS = [
+      "اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسّع مدخله، واغسله بالماء والثلج والبرد، ونقّه من الخطايا كما ينقّى الثوب الأبيض من الدنس.",
+      "اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار، وآنس وحشته، وارحم غربته.",
+      "اللهم أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة، وأعذه من عذاب القبر ومن عذاب النار.",
+      "اللهم اجعل القرآن الكريم شفيعاً له، واجعل هذه الختمة وكل دعاء وكل تسبيحة في ميزان حسناته.",
+      "اللهم ارحمه فوق الأرض وتحت الأرض ويوم العرض عليك، وقِه عذابك يوم تبعث عبادك.",
+      "اللهم يمن كتابه، وهون حسابه، ولين ترابه، وألهمه حسن الجواب، واجعل مثواه الفردوس الأعلى من الجنة.",
+      "اللهم آنسه في وحدته، وفي وحشته، وفي غربته، وارزقه لذة النظر إلى وجهك الكريم.",
+      "اللهم اجعل ذريته وأهله ستراً وحجاباً له من النار، وارزقهم بره بالدعاء والصدقة.",
+      "اللهم ارحم نفساً طيبة كانت تعيش بيننا ثم ذهبت إليك، واجمعنا به في جنات النعيم.",
+      "اللهم اجعل ما قرأناه وما سبّحنا به نوراً يضيء قبره، وراحة وسلاماً لروحه.",
+      "اللهم إن كان محسناً فزد في إحسانه، وإن كان مسيئاً فتجاوز عن سيئاته.",
+      "اللهم ارزقه شفاعة نبينا محمد ﷺ، واسقه من حوضه الشريف شربة هنيئة لا يظمأ بعدها أبداً.",
+      "اللهم اجعل اسمه في ديوان السعداء، وكتابه في عليين، وارفع درجته في المهديين.",
+      "اللهم ثبّته عند السؤال، واجعل قبره مطمئناً مليئاً بالسكينة والرحمة.",
+      "اللهم اغفر لموتانا وموتى المسلمين أجمعين، واجبر كسر قلوبنا على فراقهم.",
+      "اللهم تقبّل منا ومن أهله كل دعوة صالحة، واجعلها صدقة جارية لا ينقطع أجرها.",
+      "اللهم اجعل عمله الصالح قريناً له، وتجاوز عن تقصيره برحمتك يا أرحم الراحمين.",
+      "اللهم أنزل على قبره ضياءً يمتد إلى مد بصره، وبشّره بروح وريحان ورب غير غضبان.",
+      "اللهم اجعل الفردوس الأعلى داره ومستقره، واكتب له الفوز برضاك والنعيم المقيم.",
+      "اللهم اجمع شمل عائلته على الخير والمحبة، واجعل كل ما يقرؤونه في صحائف أعماله.",
+      "اللهم طهّر قلبه وصحّته من كل ما كان يثقله، واجعل مرضه كفارة ورفعة لدرجاته.",
+      "اللهم اجعل قبره مباركاً من أول ليلة، وافتح له باباً إلى الجنة لا يُسد أبداً.",
+      "اللهم اجعل لساننا رطباً بذكرك والدعاء له في كل صلاة وفي كل حين.",
+      "اللهم بارك في ذرية جدو علي ناصف، واجعلهم قرة عين له في دار الحق."
+    ];
+
+    const STORIES_DATA = [
+      {
+        id: "adam",
+        icon: "🌿",
+        type: "أنبياء",
+        title: "قصة سيدنا آدم عليه السلام (تفصيل كامل)",
+        excerpt: "من إعلان الخلافة وتعليم الأسماء، إلى وسوسة الجنة، ثم التوبة الصادقة التي فتحت باب العودة.",
+        body: "1) البداية في الملأ الأعلى وإعلان الخلافة\nحين أراد الله أن يخلق بشراً يعمر الأرض، أخبر الملائكة بأنه جاعل في الأرض خليفة. تساءلت الملائكة بدافع الفهم لا الاعتراض: أتجعل فيها من يفسد فيها ويسفك الدماء ونحن نسبح بحمدك؟ فجاء الجواب الإلهي الحاسم: «إني أعلم ما لا تعلمون».\n\n2) التكريم بالعلم والاختيار\nخلق الله آدم بيده ونفخ فيه من روحه، ثم علّمه الأسماء كلها—أي منحه القدرة على الفهم والتسمية والتمييز والربط بين الأشياء. وعرض الملائكة على الأسماء فعجزوا، فظهر سرّ تكريم الإنسان: العلم مع المسؤولية.\n\n3) السجود وحسد إبليس\nأمر الله الملائكة بالسجود لآدم تكريماً وتشريفاً، فسجدوا جميعاً إلا إبليس؛ أبى واستكبر وقال: «أنا خير منه خلقتني من نار وخلقته من طين». هنا بدأ العداء القديم بين الباطل والغرور وبين الإنسان.\n\n4) السكن في الجنة وحدود الابتلاء\nأُسكن آدم وزوجه حواء الجنة، وأُبيح لهما أن يأكلا منها رغداً حيث شاءا، ووُضع لهما حدّ واحد فقط: ألا يقتربا من شجرة بعينها حتى لا يكونا من الظالمين.\n\n5) الوسوسة والزلّة\nتسلل إبليس بمدخل القسم والناصح الكاذب، فزيّن لهما أن النهي إنما كان لئلا يصيرا ملَكين أو خالدين، فحدثت الزلّة وانكشفت لهما سوآتهما، فبدآ يخصفان عليهما من ورق الجنة.\n\n6) التوبة والهبوط إلى الأرض\nلم يكابر آدم ولم يلقِ اللوم على غيره، بل تلقّى من ربه كلمات التوبة: «ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين». فتاب الله عليه، ثم هبطا إلى الأرض لبدء رحلة العمارة والاختبار.\n\n7) ما الذي نخرج به من القصة؟\nالخطأ لا ينهي الطريق، والاعتراف بالذنب مع الرجوع الصادق إلى الله هو أسرع طريق للنجاة."
+      },
+      {
+        id: "nuh",
+        icon: "⛵",
+        type: "أنبياء",
+        title: "قصة سيدنا نوح والسفينة (تفصيل كامل)",
+        excerpt: "دعوة امتدت قروناً، صبر أمام الاستهزاء، بناء السفينة، ثم الطوفان والنجاة.",
+        body: "1) واقع القوم قبل الدعوة\nكان قوم نوح أول من وقع في الشرك بعد عهد التوحيد، فتعظّموا رموزاً وأسماءً صالحة حتى صارت أصناماً تُعبد من دون الله. بعث الله نوحاً ليحذرهم ويأمرهم بعبادة الله وحده.\n\n2) تنويع أساليب الدعوة\nلم يكتفِ نوح بأسلوب واحد؛ فدعاهم ليلاً ونهاراً، وجهر لهم في المجامع، وناجاهم سراً في بيوتهم، وربّط بين الاستغفار وبين سعة الرزق ونزول المطر والذرية.\n\n3) موقف الأشراف والضعفاء\nرفض الكبراء الاستجابة بحجة أن أتباع نوح من الفقراء والعمال، وطلبوا طردهم ليجالسوه، فرفض نوح المساومة على الحق وقال إنه لن يطرد المؤمنين.\n\n4) بناء السفينة في قلب السخرية\nلما أوحى الله إليه أنه لن يؤمن من قومه إلا من قد آمن، أمره بصنع السفينة. بدأ نوح يبنيها بألواح ودُسر، وكلما مرّ عليه سادة القوم سخروا منه متعجبين من بناء سفينة بعيداً عن البحر.\n\n5) ساعة الطوفان والامتحان العائلي\nفارت التنور وبدأت السماء والأرض تتفجران. نادى نوح ابنه الذي انعزل ليركب معه، لكن الابن ظن أن الجبل يعصمه، فكانت النهاية المؤلمة التي علّمتنا أن النجاة بالإيمان لا بالنسب وحده.\n\n6) الرسوّ والبركة\nقيل: «يا أرض ابلعي ماءك ويا سماء أقلعي»، واستوت السفينة على الجودي، وخرج المؤمنون ليبدأوا حياة جديدة على تقوى الله."
+      },
+      {
+        id: "ibrahim",
+        icon: "🔥",
+        type: "أنبياء",
+        title: "قصة سيدنا إبراهيم خليل الله (تفصيل كامل)",
+        excerpt: "مناظرة الأب والقوم، كسر الأصنام، امتحان النار، ثم الهجرة وبناء الكعبة.",
+        body: "1) البحث عن الحقيقة ومناظرة القوم\nعاش إبراهيم في مجتمع يقدّس الكواكب والتماثيل، فاستخدم الحجة العقلية ليُريهم أن ما يأفل ويغيب أو لا يسمع ولا يضر لا يستحق الألوهية.\n\n2) حواره الرفيع مع أبيه\nواجه أباه آزر بأدب ورحمة: «يا أبت لم تعبد ما لا يسمع ولا يبصر»، لكن الأب غضب وهدده بالرجم، فودّعه إبراهيم بالدعاء له بالسلام.\n\n3) يوم العيد وكسر الأصنام\nلما خرج القوم إلى عيدهم، تسلل إبراهيم إلى معبدهم وحطّم الأصنام إلا كبيرها ليُقيم عليهم الحجة. فلما عادوا واتهموه قال لهم: «فاسألوه إن كانوا ينطقون»، فارتدوا إلى أنفسهم نادمين.\n\n4) إلقاؤه في النار والمعجزة\nقرروا إحراقه فجمعوا حطباً كثيراً وأوقدوا ناراً عظيمة، وألقوه فيها وهو مطمئن القلب، فجاء الأمر: «يا نار كوني برداً وسلاماً على إبراهيم».\n\n5) الهجرة وابتلاء الذرية\nهاجر إبراهيم في سبيل الله، ثم أسكن هاجر وإسماعيل في وادٍ غير ذي زرع عند البيت، وهناك ظهرت زمزم، ثم جاء امتحان الذبح الذي تحول إلى فداء عظيم بعد تسليم الأب والابن.\n\n6) رفع قواعد الكعبة\nبنى إبراهيم وإسماعيل البيت الحرام ودعوا الله أن يتقبل منهما ويجعل هذا البلد آمناً."
+      },
+      {
+        id: "yusuf",
+        icon: "👑",
+        type: "أنبياء",
+        title: "قصة سيدنا يوسف عليه السلام (تفصيل كامل)",
+        excerpt: "الرؤيا، الجب، امتحان العفة والسجن، ثم التمكين والعفو عن الإخوة.",
+        body: "1) الرؤيا والغيرة المبكرة\nقصّ يوسف على أبيه يعقوب أنه رأى أحد عشر كوكباً والشمس والقمر ساجدين له، فحذّره أبوه ألا يقصّها على إخوته حتى لا يكيدوا له.\n\n2) الإلقاء في الجب\nاتفق الإخوة على إبعاد يوسف عن قلب أبيهم، فألقوه في بئر عميقة، ثم جاءوا أباهم عشاءً يبكون ومعهم قميصه الملطخ بدم كذب.\n\n3) مصر واختبار العفة\nالتقطه المسافرون وبيع في مصر، فنشأ في بيت العزيز. وعندما تعرض لفتنة ومراودة، اختار السجن على المعصية قائلاً: «رب السجن أحب إلي مما يدعونني إليه».\n\n4) السجن وتفسير الرؤيا\nلم يترك يوسف الدعوة داخل السجن، وبعد سنوات رأى الملك رؤيا سبع بقرات سمان وسبع عجاف، ففسّرها يوسف ووضع خطة زراعية واقتصادية لسنوات القحط.\n\n5) اللقاء والاعتراف\nجاء إخوته في سنوات الجفاف يطلبون الميرة، ومع توالي اللقاءات انكشف أمره، فبكوا واعترفوا بخطئهم.\n\n6) العفو عند المقدرة\nلم يطلب ثأراً ولا انتقاماً، بل قال: «لا تثريب عليكم اليوم يغفر الله لكم»، وجمع شمل أسرته بعد فراق طويل."
+      },
+      {
+        id: "musa",
+        icon: "🌊",
+        type: "أنبياء",
+        title: "قصة سيدنا موسى عليه السلام (تفصيل كامل)",
+        excerpt: "النشأة في قصر فرعون، المواجهة مع السحرة، ثم الخروج وشق البحر.",
+        body: "1) حماية الرضيع في قلب الخطر\nكان فرعون يذبح أبناء بني إسرائيل ويستحيي نساءهم، فأوحى الله لأم موسى أن ترضعه فإذا خافت عليه فلتلقه في اليم. فوصل التابوت إلى قصر فرعون، ورفض موسى مراضع القصر حتى جاءت أمه فارتضع منها.\n\n2) التكليف والعودة إلى مصر\nبعد سنوات من الغربة في مدين، رأى موسى ناراً في الطور فكلمه الله وأمره بالذهاب إلى فرعون، وطلب موسى أن يشاركه أخوه هارون ليكون له عوناً.\n\n3) مواجهة السحرة\nأظهر موسى معجزة العصا واليد، فجمع فرعون أمهر السحرة. فلما ألقوا حبالهم وعصيهم وألقى موسى عصاه فإذا هي تلقف ما يأفكون، خرّ السحرة ساجدين مؤمنين رغم تهديد فرعون بقطع أيديهم وأرجلهم.\n\n4) الخروج وانفلاق البحر\nأمر الله موسى أن يسري ببني إسرائيل ليلاً، فلحقهم فرعون وجيشه. وقف البحر أمامهم والعدو خلفهم، فقال أصحاب موسى: «إنا لمدركون»، فقال: «كلا إن معي ربي سيهدين».\n\n5) النجاة والرسالة\nانفلق البحر فكان كل فرق كالطود العظيم، فعبر المؤمنون وأُغرق فرعون، وتسلّم موسى الألواح لتبدأ مرحلة الشريعة والهداية."
+      },
+      {
+        id: "badr",
+        icon: "⚔️",
+        type: "غزوات",
+        title: "غزوة بدر الكبرى (تفصيل كامل)",
+        excerpt: "يوم الفرقان في السنة الثانية للهجرة: الشورى، التخطيط، التضرع، والنصر.",
+        body: "1) الخلفية والمشهد العام\nفي رمضان من السنة الثانية للهجرة، خرج المسلمون في نحو ثلاثمئة وبضعة عشر رجلاً، بينما خرجت قريش بجيش يقارب الألف مقاتل لحماية نفوذها وهيبتها.\n\n2) الشورى وتوحيد الصف\nاستشار النبي ﷺ أصحابه؛ فتكلم المهاجرون ثم قام سعد بن معاذ الأنصاري فقال: «فامض يا رسول الله لما أردت فإنا معك»، فثبتت القلوب.\n\n3) اختيار الموقع والصفوف\nأشار الحباب بن المنذر بالنزول عند أدنى ماء من العدو ليكون للمسلمين دون قريش، وسوّى النبي ﷺ الصفوف بنفسه.\n\n4) ليلة الدعاء والمدد\nقضى النبي ﷺ ليلته رافعاً يديه في العريش يستغيث بربه حتى سقط رداؤه، فأنزل الله السكينة والنعاس وأمدّهم بالملائكة.\n\n5) يوم الفرقان\nدارت المعركة فكانت الغلبة للمؤمنين رغم قلة العدد، وأمر النبي ﷺ بحسن معاملة الأسرى، لتظل بدر علامة فارقة في تاريخ الدولة."
+      },
+      {
+        id: "uhud",
+        icon: "🛡️",
+        type: "غزوات",
+        title: "غزوة أُحد (تفصيل كامل)",
+        excerpt: "درس الطاعة والانضباط في السنة الثالثة للهجرة، وكيف يُدار الانكسار والثبات.",
+        body: "1) الدافع والتهيؤ\nأرادت قريش ردّ اعتبارها بعد بدر، فخرجت في شوال من السنة الثالثة للهجرة بجيش كبير، وخرج المسلمون للدفاع عن المدينة.\n\n2) خطة جبل الرماة\nوضع النبي ﷺ خمسين رامياً على جبل الرماة بقيادة عبد الله بن جبير، وأمرهم ألا يغادروا مكانهم مهما رأوا: «إن رأيتمونا تخطفنا الطير فلا تبرحوا».\n\n3) التحول المفاجئ\nبدأ القتال بهجوم قوي للمسلمين وتراجعت صفوف قريش، فظن بعض الرماة أن المعركة انتهت ونزلوا لجمع الغنائم، فاستغل خالد بن الوليد خلوّ الجبل والتفّ من الخلف.\n\n4) الثبات حول النبي ﷺ\nانتشرت شائعة مقتل النبي ﷺ فاضطرب البعض، لكن سرعان ما تبيّن وجوده فالتفّ الصحابة حوله وقدموا أرواحهم دفاعاً عنه.\n\n5) الدروس المستفادة\nأُحد علّمتنا أن مخالفة أمر واحد دقيق قد تقلب الموازين، وأن المؤمن لا يستسلم للألم بل يعود إلى الله."
+      },
+      {
+        id: "khandaq",
+        icon: "🏰",
+        type: "غزوات",
+        title: "غزوة الخندق / الأحزاب (تفصيل كامل)",
+        excerpt: "تحالف القبائل، فكرة الخندق، امتحان الصبر تحت الحصار، والفرج الإلهي.",
+        body: "1) اجتماع الأحزاب\nفي السنة الخامسة للهجرة، تحالفت قريش وعدد من القبائل لمهاجمة المدينة في محاولة حاسمة لإنهاء وجودها.\n\n2) فكرة الخندق\nاستشار النبي ﷺ أصحابه، فأشار سلمان الفارسي بحفر خندق في الجهة الشمالية المكشوفة. شارك النبي ﷺ والصحابة في الحفر والرفع، وتجلّت معجزات الصبر والبركة في الطعام.\n\n3) الحصار والفتنة الداخلية\nدام الحصار أسابيع في برد شديد وجوع، وزاد الموقف تعقيداً نقض بني قريظة للعهد داخل المدينة، فاختُبرت القلوب بشدة.\n\n4) إدارة الوعي والفرج\nأدار النبي ﷺ الموقف بحكمة وصبر وثبات في الدعاء، ثم أرسل الله ريحاً عاتية وجنوداً لم تروها فقلعت القدور والخيام، فرحل الأحزاب ليلاً.\n\n5) النتيجة\nقال النبي ﷺ بعدها: «الآن نغزوهم ولا يغزوننا»، فقد انتقل المسلمون من الدفاع إلى المبادرة."
+      },
+      {
+        id: "fath",
+        icon: "🕌",
+        type: "غزوات",
+        title: "فتح مكة المكرمة (تفصيل كامل)",
+        excerpt: "نقض العهد، المسير الكبير، دخول الرحمة، تطهير الكعبة، والعفو العام.",
+        body: "1) نقض صلح الحديبية\nبعد سنوات من الهدنة، أعانت قريش حلفاءها على قبيلة خزاعة حليفة المسلمين، فكان ذلك نقضاً واضحاً للعهد.\n\n2) السرية والهيبة\nتحرك النبي ﷺ في رمضان من السنة الثامنة للهجرة بجيش ضخم، ودعا الله أن يُعمي العيون عن الأخبار حتى لا تُسفك الدماء عبثاً.\n\n3) دخول التواضع\nدخل النبي ﷺ مكة وهو مطأطئ الرأس شكراً لله، وأعلن الأمان لمن دخل المسجد أو أغلق بابه أو دخل دار أبي سفيان.\n\n4) تطهير البيت الحرام\nطاف بالكعبة وأزال الأصنام وهو يتلو: «وقل جاء الحق وزهق الباطل إن الباطل كان زهوقاً».\n\n5) العفو العام\nوقف أمام أهل مكة وقال: «ما تظنون أني فاعل بكم؟» قالوا: أخ كريم وابن أخ كريم. قال: «اذهبوا فأنتم الطلقاء»، ففتح الله القلوب قبل الأرض."
+      }
+    ];
+
+    const SURAHS_AR = [
+      "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+      "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+      "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+      "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+      "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+      "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+      "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+      "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+      "التكوير","الإنفطار","المطففين","الإنشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+      "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+      "المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    const RECITER_SERVERS = {
+      afs: "https://server8.mp3quran.net/afs",
+      minsh: "https://server10.mp3quran.net/minsh",
+      husr: "https://server13.mp3quran.net/husr",
+      sds: "https://server11.mp3quran.net/sds",
+      maher: "https://server12.mp3quran.net/maher",
+      yasser: "https://server11.mp3quran.net/yasser"
+    };
+
+    function safeParse(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || '') || fallback; }
+      catch { return fallback; }
+    }
+
+    let dbUrl = (localStorage.getItem(STORAGE_KEYS.dbUrl) || DEFAULT_DB_URL || '').trim().replace(/\/+$/, '');
+    let counts = safeParse(STORAGE_KEYS.counts, {});
+    let totalTasbih = parseInt(localStorage.getItem(STORAGE_KEYS.total) || '0', 10) || 0;
+    let khatmaStatus = safeParse(STORAGE_KEYS.khatma, {});
+    let customDuas = safeParse(STORAGE_KEYS.customDuas, []);
+    let readStories = safeParse(STORAGE_KEYS.readStories, {});
+    let readDuas = safeParse(STORAGE_KEYS.readDuas, {});
+    let adhkarProgress = safeParse(STORAGE_KEYS.adhkarProgress, {});
+    let activeAdhkarFilter = 'الكل';
+    let activeStoryFilter = 'all';
+    let activeStoryId = STORIES_DATA[0].id;
+    let khatmaStream = null;
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.counts, JSON.stringify(counts));
+        localStorage.setItem(STORAGE_KEYS.total, String(totalTasbih));
+        localStorage.setItem(STORAGE_KEYS.khatma, JSON.stringify(khatmaStatus));
+        localStorage.setItem(STORAGE_KEYS.customDuas, JSON.stringify(customDuas));
+        localStorage.setItem(STORAGE_KEYS.readDuas, JSON.stringify(readDuas));
+        localStorage.setItem(STORAGE_KEYS.readStories, JSON.stringify(readStories));
+        localStorage.setItem(STORAGE_KEYS.adhkarProgress, JSON.stringify(adhkarProgress));
+      } catch {}
+    }
+
+    async function pushKhatma() {
+      saveLocal();
+      if (!dbUrl) return;
+      await fetch(`${dbUrl}/sadaqa_ali/khatma_status.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(khatmaStatus)
+      }).catch(() => {});
+    }
+
+    function configureDatabase() {
+      const input = prompt('أدخل رابط Firebase Realtime Database ليظهر حجز الأجزاء للجميع فوراً:', dbUrl);
+      if (input === null) return;
+      dbUrl = input.trim().replace(/\/+$/, '');
+      if (dbUrl) localStorage.setItem(STORAGE_KEYS.dbUrl, dbUrl);
+      else localStorage.removeItem(STORAGE_KEYS.dbUrl);
+      connectLiveKhatma();
+    }
+
+    function connectLiveKhatma() {
+      if (khatmaStream) khatmaStream.close();
+      const dot = document.getElementById('liveDot');
+      const statusText = document.getElementById('liveStatusText');
+      if (!dbUrl) { dot.classList.remove('online'); statusText.textContent = 'وضع محلي'; return; }
+      dot.classList.add('online');
+      statusText.textContent = 'متصل مباشر بالعيلة';
+      khatmaStream = new EventSource(`${dbUrl}/sadaqa_ali/khatma_status.json`);
+      khatmaStream.addEventListener('put', (e) => {
+        try {
+          const payload = JSON.parse(e.data);
+          if (payload.path === '/') { khatmaStatus = payload.data || {}; saveLocal(); renderKhatma(); }
+        } catch {}
+      });
+    }
+
+    function initSurahSelect() {
+      const sel = document.getElementById('surahSelect');
+      sel.innerHTML = SURAHS_AR.map((name, i) => {
+        const code = String(i + 1).padStart(3, '0');
+        return `<option value="${code}">${i + 1}. سورة ${name}</option>`;
+      }).join('');
+    }
+
+    function changeSurah() {
+      const reciter = document.getElementById('reciterSelect').value;
+      const surah = document.getElementById('surahSelect').value;
+      const server = RECITER_SERVERS[reciter] || RECITER_SERVERS.afs;
+      const player = document.getElementById('quranPlayer');
+      document.getElementById('quranSource').src = `${server}/${surah}.mp3`;
+      player.load();
+      player.play().catch(() => {});
+    }
+
+    let moshafInitialized = false;
+    let currentSurahNum = 1;
+    const surahCache = {};
+
+    async function openMoshafModal() {
+      document.getElementById('moshafModal').classList.add('open');
+      if (!moshafInitialized) {
+        moshafInitialized = true;
+        const select = document.getElementById('moshafSurahSelect');
+        try {
+          const res = await fetch('https://api.alquran.cloud/v1/surah');
+          const data = await res.json();
+          select.innerHTML = (data.data || []).map((s) => `<option value="${s.number}">${s.number}. ${s.name} (${s.numberOfAyahs} آية)</option>`).join('');
+        } catch {
+          select.innerHTML = SURAHS_AR.map((n, i) => `<option value="${i + 1}">${i + 1}. سورة ${n}</option>`).join('');
+        }
+        loadSurah(1);
+      }
+    }
+    function closeMoshafModal() { document.getElementById('moshafModal').classList.remove('open'); }
+
+    async function loadSurah(num) {
+      if (!num || num < 1 || num > 114) return;
+      currentSurahNum = num;
+      document.getElementById('moshafSurahSelect').value = String(num);
+      const box = document.getElementById('moshafBox');
+      box.scrollTop = 0;
+      if (surahCache[num]) { box.innerHTML = surahCache[num]; return; }
+      box.innerHTML = '<div style="text-align:center;color:var(--gold-soft);">جاري تحميل السورة...</div>';
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+        const data = await res.json();
+        const s = data.data;
+        let html = `<span class="surah-banner">${s.name} • صفحة ${s.ayahs[0].page}</span>`;
+        s.ayahs.forEach((a) => { html += `${a.text} <span class="ayah-num">﴿${a.numberInSurah}﴾</span> `; });
+        surahCache[num] = html;
+        box.innerHTML = html;
+      } catch {
+        box.innerHTML = '<div style="text-align:center;color:#ff7675;">تعذر تحميل السورة الآن.</div>';
+      }
+    }
+
+    async function loadPage(pageNum) {
+      if (!pageNum || pageNum < 1 || pageNum > 604) return;
+      const box = document.getElementById('moshafBox');
+      box.scrollTop = 0;
+      box.innerHTML = '<div style="text-align:center;color:var(--gold-soft);">جاري تحميل الصفحة...</div>';
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`);
+        const data = await res.json();
+        let html = `<span class="surah-banner">صفحة ${pageNum}</span>`;
+        let lastSurah = null;
+        data.data.ayahs.forEach((a) => {
+          if (a.surah.number !== lastSurah) { lastSurah = a.surah.number; html += `<span class="surah-banner">${a.surah.name}</span>`; }
+          html += `${a.text} <span class="ayah-num">﴿${a.numberInSurah}﴾</span> `;
+        });
+        box.innerHTML = html;
+      } catch {
+        box.innerHTML = '<div style="text-align:center;color:#ff7675;">تعذر تحميل الصفحة الآن.</div>';
+      }
+    }
+    function changeSurahStep(step) { loadSurah(Math.min(114, Math.max(1, currentSurahNum + step))); }
+
+    function normalizeArabic(str) {
+      return (str || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+    }
+
+    function renderSearchChips(activeQuery) {
+      const uniqueNames = [...new Set(Object.values(JUZ_ASSIGNEES))];
+      const chipsEl = document.getElementById('searchChips');
+      const normActive = normalizeArabic(activeQuery);
+      chipsEl.innerHTML = uniqueNames.map((name) => {
+        const isActive = normActive && normalizeArabic(name).includes(normActive);
+        return `<button class="chip-btn ${isActive ? 'active' : ''}" type="button" onclick="selectNameChip('${name.replace(/'/g, "\\'")}')">${name}</button>`;
+      }).join('');
+    }
+    function selectNameChip(name) { document.getElementById('khatmaSearchInput').value = name; renderKhatma(); }
+    function clearSearch() { document.getElementById('khatmaSearchInput').value = ''; renderKhatma(); }
+
+    let activeJuz = 1;
+    const juzCache = {};
+
+    function updateGoalsSummary(doneTotal) {
+      const remaining = Math.max(0, 30 - doneTotal);
+      const allDuasCount = DEFAULT_DUAS.length + customDuas.length;
+      const readCount = Object.values(readDuas).filter(Boolean).length;
+      document.getElementById('remainingJuzGoal').textContent = `${remaining} جزء`;
+      document.getElementById('duasReadGoal').textContent = `${readCount} / ${allDuasCount}`;
+      document.getElementById('duasReadCount').textContent = String(readCount);
+      document.getElementById('duasTotalCount').textContent = String(allDuasCount);
+    }
+
+    function renderKhatma() {
+      const grid = document.getElementById('juzGrid');
+      const query = normalizeArabic(document.getElementById('khatmaSearchInput').value);
+      renderSearchChips(query);
+
+      let doneTotal = 0;
+      const matchedJuz = [];
+      let html = '';
+
+      for (let i = 1; i <= 30; i++) {
+        const state = khatmaStatus[i];
+        const assignee = JUZ_ASSIGNEES[i] || '';
+        if (state === 'done') doneTotal++;
+        const matches = !query || normalizeArabic(assignee).includes(query) || (`الجزء ${i}` === query) || (String(i) === query);
+        if (!matches) continue;
+        matchedJuz.push(i);
+
+        const cardClass = state === 'done' ? 'done' : state === 'taken' ? 'taken' : '';
+        const statusLabel = state === 'done' ? 'تمت القراءة ✅' : state === 'taken' ? 'محجوز' : 'متاح';
+        html += `
+          <article class="juz-card ${cardClass}">
+            <div class="juz-title">الجزء ${i}</div>
+            <div class="juz-assignee">${assignee}</div>
+            <div class="juz-status">${statusLabel}</div>
+            <div class="juz-actions">
+              <button class="btn-sm btn-read" type="button" onclick="openJuzReader(${i})">اقرأ</button>
+              ${!state ? `<button class="btn-sm btn-take" type="button" onclick="takeJuz(${i})">احجز</button>` : ''}
+              ${state === 'taken' ? `<button class="btn-sm btn-done" type="button" onclick="finishJuz(${i})">تم</button>` : ''}
+              ${state ? `<button class="btn-sm btn-clear" type="button" onclick="clearJuz(${i})">إلغاء</button>` : ''}
+            </div>
+          </article>
+        `;
+      }
+
+      const summaryEl = document.getElementById('searchSummary');
+      if (query) {
+        summaryEl.classList.add('visible');
+        summaryEl.textContent = matchedJuz.length
+          ? `الأجزاء اللي عليك (${matchedJuz.length}): ${matchedJuz.map((n) => `الجزء ${n}`).join('، ')}`
+          : 'مفيش أجزاء مطابقة للاسم ده.';
+      } else {
+        summaryEl.classList.remove('visible');
+        summaryEl.textContent = '';
+      }
+
+      grid.innerHTML = html || '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:20px;">مفيش أجزاء مطابقة.</div>';
+      document.getElementById('doneCount').textContent = String(doneTotal);
+      document.getElementById('progressBar').style.width = `${(doneTotal / 30) * 100}%`;
+      updateGoalsSummary(doneTotal);
+    }
+
+    async function openJuzReader(juzNum) {
+      if (juzNum < 1 || juzNum > 30) return;
+      activeJuz = juzNum;
+      document.getElementById('readerTitle').textContent = `الجزء ${juzNum}`;
+      document.getElementById('readerModal').classList.add('open');
+      const textEl = document.getElementById('quranText');
+      textEl.scrollTop = 0;
+      if (juzCache[juzNum]) { textEl.innerHTML = juzCache[juzNum]; return; }
+      textEl.innerHTML = '<div style="text-align:center;color:var(--gold-soft);">جاري تحميل آيات الجزء...</div>';
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/juz/${juzNum}/quran-uthmani`);
+        const data = await res.json();
+        let html = '';
+        let currentSurah = null;
+        data.data.ayahs.forEach((ayah) => {
+          if (ayah.surah.number !== currentSurah) { currentSurah = ayah.surah.number; html += `<span class="surah-banner">سورة ${ayah.surah.name}</span>`; }
+          html += `${ayah.text} <span class="ayah-num">﴿${ayah.numberInSurah}﴾</span> `;
+        });
+        juzCache[juzNum] = html;
+        textEl.innerHTML = html;
+      } catch {
+        textEl.innerHTML = '<div style="text-align:center;color:#ff7675;">تعذر تحميل الجزء الآن.</div>';
+      }
+    }
+    function closeReader() { document.getElementById('readerModal').classList.remove('open'); }
+
+    function takeJuz(num) { khatmaStatus[num] = 'taken'; renderKhatma(); pushKhatma(); }
+    function finishJuz(num) { khatmaStatus[num] = 'done'; renderKhatma(); pushKhatma(); }
+    function clearJuz(num) {
+      if (confirm(`هل تريد إلغاء حالة الجزء ${num}؟`)) { delete khatmaStatus[num]; renderKhatma(); pushKhatma(); }
+    }
+    function resetKhatma() {
+      if (confirm('هل تريد تصفير حالة القراءة للـ 30 جزء وبدء ختمة جديدة؟')) { khatmaStatus = {}; renderKhatma(); pushKhatma(); }
+    }
+
+    function filterAdhkar(cat, btn) {
+      activeAdhkarFilter = cat;
+      document.querySelectorAll('#adhkarFilterRow .chip-btn').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAdhkar();
+    }
+
+    function renderAdhkar() {
+      const listEl = document.getElementById('adhkarList');
+      const items = ADHKAR_DATA.filter((item) => activeAdhkarFilter === 'الكل' || item.cat === activeAdhkarFilter);
+      listEl.innerHTML = items.map((item) => {
+        const current = adhkarProgress[item.id] || 0;
+        const done = current >= item.target;
+        return `
+          <article class="zekr-card ${done ? 'done' : ''}">
+            <div class="zekr-top">
+              <span class="zekr-meta">أذكار ${item.cat}</span>
+              <span class="zekr-meta">${current} / ${item.target}</span>
+            </div>
+            <p class="zekr-text">${item.text}</p>
+            <div class="zekr-note">${item.note}</div>
+            <div class="dua-actions">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn-sm btn-take" type="button" onclick="stepZekr('${item.id}', ${item.target})">عدّ (+1)</button>
+                <button class="tree-btn" type="button" onclick="copyText(${JSON.stringify(item.text)})">نسخ</button>
+              </div>
+              <button class="btn-sm btn-clear" type="button" onclick="resetZekr('${item.id}')">تصفير</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function stepZekr(id, target) {
+      const cur = adhkarProgress[id] || 0;
+      if (cur < target) adhkarProgress[id] = cur + 1;
+      saveLocal();
+      renderAdhkar();
+    }
+
+    function resetZekr(id) {
+      delete adhkarProgress[id];
+      saveLocal();
+      renderAdhkar();
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt || '').catch(() => {});
+      alert('تم النسخ.');
+    }
+
+    function renderDuas() {
+      const allDuas = [...DEFAULT_DUAS, ...customDuas];
+      const container = document.getElementById('duaList');
+      container.innerHTML = allDuas.map((dua, idx) => {
+        const isCustom = idx >= DEFAULT_DUAS.length;
+        const customIdx = idx - DEFAULT_DUAS.length;
+        const isRead = Boolean(readDuas[idx]);
+        return `
+          <article class="dua-item ${isRead ? 'read' : ''}">
+            <p class="dua-text">${dua}</p>
+            <div class="dua-actions">
+              <button class="btn-sm ${isRead ? 'btn-done' : 'btn-take'}" type="button" onclick="toggleDuaRead(${idx})">
+                ${isRead ? 'تمت القراءة ✅' : 'خلصت الدعاء'}
+              </button>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <button class="tree-btn" type="button" onclick="copyText(${JSON.stringify(dua)})">نسخ الدعاء</button>
+                ${isCustom ? `<button class="btn-sm btn-clear" type="button" onclick="removeCustomDua(${customIdx})">حذف</button>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      const doneTotal = Object.values(khatmaStatus).filter((v) => v === 'done').length;
+      updateGoalsSummary(doneTotal);
+    }
+
+    function toggleDuaRead(idx) { readDuas[idx] = !readDuas[idx]; saveLocal(); renderDuas(); }
+    function addCustomDua() {
+      const input = document.getElementById('newDuaInput');
+      const text = input.value.trim();
+      if (!text) return;
+      customDuas.push(text);
+      input.value = '';
+      saveLocal();
+      renderDuas();
+    }
+    function removeCustomDua(customIdx) { customDuas.splice(customIdx, 1); saveLocal(); renderDuas(); }
+
+    function filterStories(type, btn) {
+      activeStoryFilter = type;
+      document.querySelectorAll('.stories-filter-row .chip-btn').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderStories();
+    }
+
+    function renderStories() {
+      const grid = document.getElementById('storiesGrid');
+      const list = STORIES_DATA.filter((s) => activeStoryFilter === 'all' || s.type === activeStoryFilter);
+      grid.innerHTML = list.map((s) => {
+        const done = Boolean(readStories[s.id]);
+        return `
+          <article class="story-tile ${done ? 'read' : ''}">
+            <div>
+              <div class="story-icon-wrap">${s.icon}</div>
+              <div class="story-tile-title">${s.title}</div>
+              <div class="story-tile-meta">
+                <span class="story-tag">${s.type}</span>
+                ${done ? '<span class="story-tag" style="color:var(--green-soft);">مقروءة ✅</span>' : ''}
+              </div>
+              <p class="story-excerpt" style="margin-top:8px;">${s.excerpt}</p>
+            </div>
+            <div class="story-tile-actions">
+              <button class="btn-sm btn-read" type="button" onclick="openStoryModal('${s.id}')">اقرأ القصة كاملة</button>
+              <button class="btn-sm ${done ? 'btn-done' : 'btn-take'}" type="button" onclick="toggleStoryRead('${s.id}')">
+                ${done ? 'تم ✅' : 'خلصتها'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openStoryModal(id) {
+      const story = STORIES_DATA.find((s) => s.id === id);
+      if (!story) return;
+      activeStoryId = id;
+      document.getElementById('storyModalTitle').textContent = `${story.icon} ${story.title}`;
+      document.getElementById('storyModalSub').textContent = `التصنيف: ${story.type}`;
+      const bodyEl = document.getElementById('storyModalBody');
+      bodyEl.textContent = story.body;
+      bodyEl.scrollTop = 0;
+      syncStoryModalDoneBtn();
+      document.getElementById('storyModal').classList.add('open');
+    }
+
+    function closeStoryModal() { document.getElementById('storyModal').classList.remove('open'); }
+
+    function stepStoryModal(step) {
+      const list = STORIES_DATA.filter((s) => activeStoryFilter === 'all' || s.type === activeStoryFilter);
+      if (!list.length) return;
+      const idx = list.findIndex((s) => s.id === activeStoryId);
+      const nextIdx = (idx + step + list.length) % list.length;
+      openStoryModal(list[nextIdx].id);
+    }
+
+    function toggleStoryRead(id) {
+      readStories[id] = !readStories[id];
+      saveLocal();
+      renderStories();
+      if (id === activeStoryId) syncStoryModalDoneBtn();
+    }
+
+    function syncStoryModalDoneBtn() {
+      const btn = document.getElementById('storyModalDoneBtn');
+      if (!btn) return;
+      const done = Boolean(readStories[activeStoryId]);
+      btn.textContent = done ? 'تمت القراءة ✅' : 'تحديد كمقروءة';
+    }
+
+    function increment() {
+      const zekr = document.getElementById('zekrSelect').value;
+      counts[zekr] = (counts[zekr] || 0) + 1;
+      totalTasbih += 1;
+      saveLocal();
+      updateTasbihUI();
+    }
+    function resetCurrentZekr() {
+      const zekr = document.getElementById('zekrSelect').value;
+      const current = counts[zekr] || 0;
+      if (!current || !confirm(`تصفير عدّاد "${zekr}"؟`)) return;
+      totalTasbih = Math.max(0, totalTasbih - current);
+      counts[zekr] = 0;
+      saveLocal();
+      updateTasbihUI();
+    }
+    function resetAllTasbih() {
+      if (!confirm('تصفير كل التسبيحات والإجمالي؟')) return;
+      counts = {}; totalTasbih = 0;
+      saveLocal(); updateTasbihUI();
+    }
+    function updateTasbihUI() {
+      const zekr = document.getElementById('zekrSelect').value;
+      document.getElementById('countDisplay').textContent = String(counts[zekr] || 0);
+      document.getElementById('totalDisplay').textContent = String(totalTasbih);
+    }
+
+    const familyData = [
+      { name: "أحمد علي ناصف", children: ["عمر أحمد علي ناصف", "تقي أحمد علي ناصف", "خالد أحمد علي ناصف"] },
+      { name: "شيماء علي ناصف", children: ["هاجر عبده خاطر", "سعيد عبده خاطر", "علي عبده خاطر", "جودي عبده خاطر"] },
+      { name: "غادة علي ناصف", children: ["فارس رشدي جادالله", "جنى رشدي جادالله", "أدهم رشدي جادالله"] },
+      { name: "إيمان علي ناصف", children: ["زياد محمد عنبص", "رغد محمد عنبص", "هاجر محمد عنبص"] },
+      { name: "إسراء علي ناصف", children: [] }
+    ];
+
+    function renderFamilyTree() {
+      const container = document.getElementById("familyTreeContainer");
+      container.innerHTML = familyData.map((person, idx) => {
+        const hasKids = person.children.length > 0;
+        return `
+          <details class="branch-details" ${idx < 2 ? "open" : ""}>
+            <summary class="branch-summary">
+              <span>${person.name}</span>
+              <span class="branch-count">${hasKids ? `${person.children.length} أبناء` : "فرع"}</span>
+            </summary>
+            ${hasKids
+              ? `<ul class="kids-list">${person.children.map((kid) => `<li>${kid}</li>`).join("")}</ul>`
+              : `<div class="no-kids">لم تُسجّل أسماء أبناء لهذا الفرع بعد.</div>`}
+          </details>
+        `;
+      }).join("");
+    }
+    function toggleAllBranches(openState) {
+      document.querySelectorAll("#familyTreeContainer .branch-details").forEach((el) => { el.open = openState; });
+    }
+
+    initSurahSelect();
+    renderKhatma();
+    renderAdhkar();
+    renderDuas();
+    renderStories();
+    updateTasbihUI();
+    renderFamilyTree();
+    connectLiveKhatma();
+  </script>
+</body>
+</html>
